@@ -55,11 +55,114 @@
   .card .btn { margin:4px 6px 4px 0; }
   a { color:#ffd978; }
   .card a.btn { color:var(--gold); }
+
+  /* Боковая панель справа */
+  #sideToggle {
+    position:fixed; top:14px; right:14px; z-index:7; cursor:pointer;
+    background:#0b0b0b; color:var(--gold); border:2px solid #d4af37; border-radius:12px;
+    padding:10px 14px; font-weight:700; font-size:15px;
+    box-shadow:0 0 16px rgba(212,175,55,.4), 0 6px 18px rgba(0,0,0,.6);
+  }
+  #side {
+    position:fixed; top:0; right:0; bottom:0; width:min(86vw,320px); z-index:8;
+    overflow-y:auto; padding:14px 14px 40px;
+    background:rgba(6,8,18,.84); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-left:2px solid #d4af37; box-shadow:-8px 0 28px rgba(0,0,0,.6);
+    transform:translateX(105%); transition:transform .3s ease;
+    scrollbar-width:thin; scrollbar-color:#d4af37 transparent;
+  }
+  #side.open { transform:none; }
+  #side .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  #side .top b { font-size:17px; }
+  #side .x { background:none; border:1.5px solid #d4af37; color:var(--gold); border-radius:8px; cursor:pointer; font-size:16px; padding:2px 9px; }
+  #side .tap {
+    display:block; text-align:center; margin:6px 0 12px;
+    background:#0b0b0b; color:var(--gold); border:2px solid #d4af37; border-radius:12px;
+    padding:12px 10px; font-weight:800; font-size:16px; text-decoration:none;
+    box-shadow:0 0 18px rgba(243,210,122,.55);
+  }
+  #side h4 { margin:16px 0 6px; font-size:14px; letter-spacing:.4px; text-transform:uppercase; color:var(--gold); border-bottom:1px solid rgba(212,175,55,.5); padding-bottom:3px; }
+  #side ul { list-style:none; margin:0; padding:0; }
+  #side li { margin:2px 0; font-size:14px; }
+  #side li a { display:block; padding:4px 6px; border-radius:6px; text-decoration:none; color:#ffe7a8; }
+  #side li a:hover { background:rgba(243,210,122,.14); }
+  #side .note { font-size:12px; color:#cdbf94; margin-top:14px; }
+  @media (min-width:1360px) { .hero { padding-right:340px; } }
   footer { text-align:center; color:#cdbf94; font-size:13px; padding:8px 0 30px; }
 </style>
 </head>
 <body>
 <canvas id="space"></canvas>
+
+
+<button id="sideToggle" type="button" aria-controls="side">☰ Все услуги</button>
+<aside id="side" aria-label="Все услуги и ссылки">
+  <div class="top"><b class="gold">Все услуги и ссылки</b><button class="x" id="sideClose" type="button" aria-label="Закрыть">✕</button></div>
+  <a class="tap" href="https://taplink.cc/site1.online">★ TAPLINK: все ссылки ★</a>
+
+  <h4>Taplink-страницы</h4>
+  <ul>
+    <li><a href="https://taplink.cc/site1.online">Главный Taplink (Олег)</a></li>
+    <li><a href="https://kuzyulia.taplink.ws/">Taplink Юлии · Таиланд</a></li>
+    <li><a href="https://taplink.cc/avtoprais1">Taplink АвтоПрайс</a></li>
+    <li><a href="https://taplink.cc/avtomaterial">Taplink Автоматериалы</a></li>
+  </ul>
+
+  <h4>Связь</h4>
+  <ul>
+    <li><a href="tel:+79500702992">Олег · +7 950 070-29-92</a></li>
+    <li><a href="tel:+79832408610">Юлия · +7 983 240-86-10</a></li>
+    <li><a href="tel:+79950500600">АвтоПрайс · 8 995 050-06-00</a></li>
+    <li><a href="https://t.me/best_services_in_one_place_bot">Чат-бот: заявки 24/7</a></li>
+    <li><a href="https://chat.whatsapp.com/ETJSWWP61fi5YQj6xLD4bQ?mode=gi_t">WhatsApp-чат</a></li>
+    <li><a href="https://chat.whatsapp.com/DGchtA5TH7mKEYM826e3m4?mode=ac_c">WhatsApp-группа</a></li>
+  </ul>
+
+  <h4>Таиланд</h4>
+  <ul>
+    <li><a href="https://t.me/Tailand_go1">Недвижимость Таиланд</a></li>
+    <li><a href="https://t.me/+QUvJE9vOzJ81MjEy">Жильё в Таиланде</a></li>
+    <li><a href="https://t.me/Go_Samui">Самуи</a></li>
+    <li><a href="https://t.me/+QMooqDrsQQY2NTE6">Аренда авто и байков</a></li>
+    <li><a href="https://t.me/klaksmi_rent_bot">Бот аренды K.LAKSMI</a></li>
+    <li><a href="https://site1.online/klaksmithailand/catalog.html">Каталог K.LAKSMI</a></li>
+    <li><a href="https://klaksmithailand.com">Сайт K.LAKSMI (рус.)</a></li>
+    <li><a href="https://klaksmithailand.com/en">Сайт K.LAKSMI (eng)</a></li>
+    <li><a href="https://t.me/+VNFWqIoAYKlhYjcy">Билеты и туры</a></li>
+    <li><a href="https://ex24qr.com/gfdvdllcf">Обмен валют</a></li>
+    <li><a href="https://arbi.exchange/contacts/qr?code=TOZYNMIU">Обменник arbi.exchange</a></li>
+    <li><a href="https://www.instagram.com/yuliya_kuzkina_">Instagram Юлии</a></li>
+  </ul>
+
+  <h4>АвтоПрайс Иркутск</h4>
+  <ul>
+    <li><a href="https://t.me/AvtoPrais038">Главный канал</a></li>
+    <li><a href="https://t.me/Avtoprais_irk38">Авто ниже рынка</a></li>
+    <li><a href="https://t.me/drom_irkutsk_38">Бесплатные объявления авто</a></li>
+    <li><a href="https://t.me/Autorynok_Russia_1">Авторынок вся Россия</a></li>
+    <li><a href="https://site1.online/avtoprais-vikup/">Сайт: выкуп авто</a></li>
+    <li><a href="https://t.me/Avtomaterial">Автоматериалы и запчасти</a></li>
+    <li><a href="https://www.instagram.com/avtoprais.irkutsk">Instagram АвтоПрайс</a></li>
+    <li><a href="https://www.facebook.com/share/1GTfQAHpNu/">Facebook АвтоПрайс</a></li>
+  </ul>
+
+  <h4>Здоровье и красота</h4>
+  <ul>
+    <li><a href="https://t.me/Zdorovie_N1_health">Канал здоровья</a></li>
+    <li><a href="https://klaksmithailand.com/milabrakk">Маникюр, волосы, ресницы</a></li>
+    <li><a href="https://klaksmithailand.com/yoga_irkutsk.html">Уроки йоги</a></li>
+  </ul>
+
+  <h4>Карго, мебель, обучение</h4>
+  <ul>
+    <li><a href="https://site1.online/cargo/">Карго из Китая</a></li>
+    <li><a href="https://t.me/furniture_VIP">Мебель из Китая</a></li>
+    <li><a href="https://t.me/brend_lux_original_1_1_original">Одежда под заказ</a></li>
+    <li><a href="https://t.me/Kuzkin_Oleg_Ai">AI-обучение бесплатно</a></li>
+  </ul>
+
+  <p class="note">Почта: avtoprais@inbox.ru · shopig.shop01@gmail.com<br>Зарядные станции: Иркутск, ул. Полины Осипенко 1/1 и ул. Баррикад 51/3</p>
+</aside>
 
 <div class="page">
 
@@ -72,7 +175,7 @@
     <a class="btn" href="tel:+79950500600">АвтоПрайс · 8 995 050-06-00</a>
     <a class="btn" href="https://t.me/best_services_in_one_place_bot">Чат-бот: заявки 24/7</a>
     <a class="btn" href="https://chat.whatsapp.com/ETJSWWP61fi5YQj6xLD4bQ?mode=gi_t">WhatsApp-чат</a>
-    <a class="btn" href="https://taplink.cc/site1.online">Все ссылки</a>
+    <a class="btn" href="https://taplink.cc/site1.online">★ Taplink: все ссылки</a>
   </div>
   <div class="hint gold">↓ ниже все услуги и каналы</div>
 </section>
@@ -180,6 +283,16 @@
 </div>
 </div>
 
+
+<script>
+(function(){
+  var side=document.getElementById('side'), t=document.getElementById('sideToggle'), x=document.getElementById('sideClose');
+  function set(o){ side.classList.toggle('open',o); t.style.display=o?'none':'block'; }
+  t.addEventListener('click',function(){ set(true); });
+  x.addEventListener('click',function(){ set(false); });
+  set(window.innerWidth>=1360);
+})();
+</script>
 <script type="module">
 import * as THREE from "./three.module.min.js";
 
