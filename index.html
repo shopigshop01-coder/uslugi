@@ -239,7 +239,7 @@ if (renderer) {
         vec3 day = texture2D(dayMap, vUv).rgb;
         vec3 night = texture2D(nightMap, vUv).rgb;
         // Дневная сторона: яркий цвет + тёплый свет у терминатора
-        vec3 dayCol = day * (0.55 + 0.75 * max(d, 0.0));
+        vec3 dayCol = pow(day, vec3(0.82)) * (0.95 + 1.0 * max(d, 0.0));
         float edge = smoothstep(0.0, 0.18, d) * (1.0 - smoothstep(0.18, 0.5, d));
         dayCol += vec3(1.0, 0.55, 0.25) * edge * 0.18;
         // Ночь: огни городов, мигают
