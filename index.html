@@ -4,181 +4,169 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Все наши услуги и каналы · Олег и Юлия</title>
-<meta name="description" content="Все услуги, каналы, сайты и контакты в одном месте: Таиланд, авто, карго, здоровье, обмен валют.">
+<meta name="description" content="Все услуги, каналы, сайты и контакты в одном месте.">
 <style>
-  :root { --bg:#0f1420; --card:#171f30; --line:#24304a; --txt:#e9eef8; --muted:#9aa8c2; --acc:#4da3ff; --ok:#3ccf91; }
+  :root { --gold:#f3d27a; --gold-deep:#8a6412; --ink:#1a1408; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
-  header { text-align:center; padding: 28px 8px 8px; }
-  header h1 { margin:0 0 8px; font-size: 26px; }
-  header p { margin:0; color: var(--muted); }
-  .phones { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin: 18px 0 8px; }
-  .phones a { background: var(--ok); color:#06210f; text-decoration:none; font-weight:600; padding:10px 14px; border-radius:10px; }
-  h2 { font-size: 19px; margin: 28px 0 10px; color: #cfe0ff; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-  .card { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
-  .card h3 { margin: 0 0 4px; font-size: 16px; }
-  .card p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
-  .card ul { margin: 0; padding-left: 18px; }
-  .card li { margin: 3px 0; }
-  a { color: var(--acc); word-break: break-all; }
-  .note { font-size: 13px; color: var(--muted); }
-  .welcome { background:#10261d; border:1px solid #1f5c43; border-radius:12px; padding:14px 16px; white-space:pre-wrap; font-size:14px; }
-  button { background: var(--acc); color:#06152b; border:0; border-radius:8px; padding:9px 14px; font-weight:600; cursor:pointer; margin-top:10px; }
-  footer { text-align:center; color: var(--muted); font-size: 13px; margin-top: 36px; }
+  body {
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:#f7f1e4 url("bg-beach.jpg") center top / cover fixed;
+    line-height:1.5;
+  }
+  .gold {
+    color:var(--gold);
+    -webkit-text-stroke:0.6px var(--gold-deep);
+    text-shadow:0 1px 0 #3d2c08, 0 0 10px rgba(243,210,122,.45);
+  }
+  header {
+    text-align:center; padding:64px 16px 48px;
+    background:linear-gradient(180deg, rgba(20,14,4,.35), rgba(20,14,4,.15) 60%, transparent);
+  }
+  header h1 { margin:0 0 8px; font-size:34px; letter-spacing:.4px; }
+  header p { margin:0; font-size:18px; }
+  .phones { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px; }
+  .btn {
+    display:inline-block; background:#111; color:var(--gold);
+    border:2px solid #d4af37; border-radius:12px;
+    padding:12px 16px; font-weight:700; text-decoration:none;
+    text-shadow:none; -webkit-text-stroke:0;
+  }
+  .btn:hover { background:#000; }
+  .band {
+    margin:28px auto; max-width:920px; border-radius:18px; overflow:hidden;
+    min-height:150px; background-size:cover; background-position:center;
+    display:flex; align-items:flex-end; padding:18px 20px;
+    box-shadow:0 8px 24px rgba(40,24,0,.25);
+  }
+  .band h2 { margin:0; font-size:26px; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 16px 70px; }
+  .card {
+    background:rgba(255,250,240,.9);
+    border:1.5px solid #d4af37; border-radius:14px;
+    padding:14px 16px; margin:10px 0;
+    box-shadow:0 4px 14px rgba(60,40,0,.12);
+  }
+  .card h3 { margin:0 0 4px; font-size:17px; color:#6b5010; }
+  .card p { margin:0 0 6px; color:#5c4a28; font-size:14px; }
+  .card ul { margin:0; padding-left:18px; }
+  .card li { margin:3px 0; }
+  a { color:#8a5a00; }
+  footer { text-align:center; color:#6b5010; font-size:13px; padding:8px 0 28px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-
 <header>
-  <h1>Все наши услуги и каналы</h1>
-  <p>Нажмите на нужную ссылку или позвоните напрямую</p>
+  <h1 class="gold">Все наши услуги и каналы</h1>
+  <p class="gold">Нажмите кнопку или ссылку — всё открывается сразу</p>
   <div class="phones">
-    <a href="tel:+79500702992">Олег: +7 950 070-29-92</a>
-    <a href="tel:+79832408610">Юлия: +7 983 240-86-10</a>
-    <a href="tel:+79950500600">АвтоПрайс: 8 995 050-06-00</a>
+    <a class="btn" href="tel:+79500702992">Олег · +7 950 070-29-92</a>
+    <a class="btn" href="tel:+79832408610">Юлия · +7 983 240-86-10</a>
+    <a class="btn" href="tel:+79950500600">АвтоПрайс · 8 995 050-06-00</a>
   </div>
 </header>
 
-<h2>Главное</h2>
+<div class="wrap">
+
+<div class="band" style="background-image:url('bg-terrace.jpg')"><h2 class="gold">Главное</h2></div>
 <div class="card">
-  <h3>Чат-бот по всем услугам</h3>
-  <p>Все заявки и вопросы 24/7</p>
-  <ul><li><a href="https://t.me/best_services_in_one_place_bot">https://t.me/best_services_in_one_place_bot</a></li></ul>
+  <h3>Чат-бот по всем услугам · заявки 24/7</h3>
+  <a class="btn" href="https://t.me/best_services_in_one_place_bot">Открыть чат-бот</a>
 </div>
 <div class="card">
-  <h3>Все ссылки одной страницей (Taplink)</h3>
+  <h3>Все ссылки одной страницей</h3>
   <ul>
-    <li><a href="https://taplink.cc/site1.online">https://taplink.cc/site1.online</a></li>
-    <li><a href="https://kuzyulia.taplink.ws/">https://kuzyulia.taplink.ws/</a> (Таиланд: обмен валют и контакты)</li>
+    <li><a href="https://taplink.cc/site1.online">taplink.cc/site1.online</a></li>
+    <li><a href="https://kuzyulia.taplink.ws/">kuzyulia.taplink.ws</a> — Таиланд, обмен валют и контакты</li>
   </ul>
 </div>
 <div class="card">
-  <h3>WhatsApp-группы</h3>
-  <ul>
-    <li><a href="https://chat.whatsapp.com/ETJSWWP61fi5YQj6xLD4bQ?mode=gi_t">Чат WhatsApp (общий)</a></li>
-    <li><a href="https://chat.whatsapp.com/DGchtA5TH7mKEYM826e3m4?mode=ac_c">Группа WhatsApp (Олег)</a></li>
-  </ul>
+  <h3>WhatsApp</h3>
+  <a class="btn" href="https://chat.whatsapp.com/ETJSWWP61fi5YQj6xLD4bQ?mode=gi_t">Чат WhatsApp</a>
+  <a class="btn" href="https://chat.whatsapp.com/DGchtA5TH7mKEYM826e3m4?mode=ac_c">Группа WhatsApp</a>
 </div>
 
-<h2>Таиланд: недвижимость, аренда, туры</h2>
+<div class="band" style="background-image:url('bg-beach.jpg')"><h2 class="gold">Таиланд: недвижимость, аренда, туры</h2></div>
 <div class="card">
-  <h3>Недвижимость Таиланд · Самуи · Пхукет · Паттайя</h3>
+  <h3>Недвижимость · Самуи · Пхукет · Паттайя</h3>
   <ul>
-    <li>Канал: <a href="https://t.me/Tailand_go1">https://t.me/Tailand_go1</a></li>
-    <li>Жильё в Таиланде: <a href="https://t.me/+QUvJE9vOzJ81MjEy">https://t.me/+QUvJE9vOzJ81MjEy</a></li>
-    <li>Самуи: <a href="https://t.me/Go_Samui">https://t.me/Go_Samui</a></li>
+    <li><a href="https://t.me/Tailand_go1">Недвижимость Таиланд</a></li>
+    <li><a href="https://t.me/+QUvJE9vOzJ81MjEy">Жильё в Таиланде</a></li>
+    <li><a href="https://t.me/Go_Samui">Самуи</a></li>
   </ul>
 </div>
 <div class="card">
-  <h3>K.LAKSMI · аренда авто и байков Самуи, Пхукет, Паттайя</h3>
+  <h3>K.LAKSMI · аренда авто и байков</h3>
   <ul>
-    <li>Канал: <a href="https://t.me/+QMooqDrsQQY2NTE6">https://t.me/+QMooqDrsQQY2NTE6</a></li>
-    <li>Бот: <a href="https://t.me/klaksmi_rent_bot">@klaksmi_rent_bot</a></li>
-    <li>Каталог: <a href="https://site1.online/klaksmithailand/catalog.html">https://site1.online/klaksmithailand/catalog.html</a></li>
-    <li>Сайт (рус.): <a href="https://klaksmithailand.com">https://klaksmithailand.com</a> · (eng): <a href="https://klaksmithailand.com/en">https://klaksmithailand.com/en</a></li>
+    <li><a href="https://t.me/+QMooqDrsQQY2NTE6">Канал</a> · <a href="https://t.me/klaksmi_rent_bot">бот</a></li>
+    <li><a href="https://site1.online/klaksmithailand/catalog.html">Каталог</a></li>
+    <li><a href="https://klaksmithailand.com">Сайт (рус.)</a> · <a href="https://klaksmithailand.com/en">сайт (eng)</a></li>
     <li>Почта: shopig.shop01@gmail.com</li>
   </ul>
 </div>
 <div class="card">
-  <h3>Обмен валют в Таиланде и других странах</h3>
+  <h3>Обмен валют</h3>
   <ul>
-    <li><a href="https://ex24qr.com/gfdvdllcf">https://ex24qr.com/gfdvdllcf</a></li>
-    <li><a href="https://arbi.exchange/contacts/qr?code=TOZYNMIU">https://arbi.exchange/contacts/qr?code=TOZYNMIU</a></li>
+    <li><a href="https://ex24qr.com/gfdvdllcf">ex24qr.com/gfdvdllcf</a></li>
+    <li><a href="https://arbi.exchange/contacts/qr?code=TOZYNMIU">arbi.exchange</a></li>
   </ul>
 </div>
 <div class="card">
-  <h3>Билеты и туры</h3>
-  <p>Горящие туры и авиабилеты: Aviasales, Библио-Глобус, Level.Travel, Ostrovok</p>
-  <ul><li><a href="https://t.me/+VNFWqIoAYKlhYjcy">https://t.me/+VNFWqIoAYKlhYjcy</a></li></ul>
-</div>
-<div class="card">
-  <h3>Юлия · жизнь в Таиланде, недвижимость</h3>
-  <ul><li><a href="https://www.instagram.com/yuliya_kuzkina_">instagram.com/yuliya_kuzkina_</a></li></ul>
-</div>
-
-<h2>Здоровье и красота (Иркутск)</h2>
-<div class="card">
-  <h3>Канал здоровья</h3>
-  <ul><li><a href="https://t.me/Zdorovie_N1_health">https://t.me/Zdorovie_N1_health</a></li></ul>
-</div>
-<div class="card">
-  <h3>Маникюр, волосы, ресницы · Уроки йоги</h3>
+  <h3>Билеты и туры · Юлия</h3>
   <ul>
-    <li>Маникюр, волосы, ресницы: <a href="https://klaksmithailand.com/milabrakk">https://klaksmithailand.com/milabrakk</a></li>
-    <li>Йога: <a href="https://klaksmithailand.com/yoga_irkutsk.html">https://klaksmithailand.com/yoga_irkutsk.html</a></li>
-    <li>Запись на йогу: <a href="tel:+79025133629">+7 902 513-36-29</a></li>
+    <li><a href="https://t.me/+VNFWqIoAYKlhYjcy">Билеты и туры</a></li>
+    <li><a href="https://www.instagram.com/yuliya_kuzkina_">Юлия в Instagram</a></li>
   </ul>
 </div>
 
-<h2>АвтоПрайс Иркутск</h2>
+<div class="band" style="background-image:url('bg-lake.jpg')"><h2 class="gold">Здоровье и красота · Иркутск</h2></div>
 <div class="card">
-  <h3>Авто: канал и сайт</h3>
   <ul>
-    <li>Телеграм-канал: <a href="https://t.me/AvtoPrais038">https://t.me/AvtoPrais038</a></li>
-    <li>Авто ниже рынка: <a href="https://t.me/Avtoprais_irk38">https://t.me/Avtoprais_irk38</a></li>
-    <li>Бесплатные объявления авто: <a href="https://t.me/drom_irkutsk_38">https://t.me/drom_irkutsk_38</a></li>
-    <li>Авторынок вся Россия: <a href="https://t.me/Autorynok_Russia_1">https://t.me/Autorynok_Russia_1</a></li>
-    <li>Сайт: <a href="https://site1.online/avtoprais-vikup/">https://site1.online/avtoprais-vikup/</a></li>
-    <li>Автосалон (Taplink): <a href="https://taplink.cc/avtoprais1">https://taplink.cc/avtoprais1</a></li>
-    <li>Instagram: <a href="https://www.instagram.com/avtoprais.irkutsk">instagram.com/avtoprais.irkutsk</a></li>
-    <li>Facebook: <a href="https://www.facebook.com/share/1GTfQAHpNu/">facebook.com/share/1GTfQAHpNu</a></li>
+    <li><a href="https://t.me/Zdorovie_N1_health">Канал здоровья</a></li>
+    <li><a href="https://klaksmithailand.com/milabrakk">Маникюр, волосы, ресницы</a></li>
+    <li><a href="https://klaksmithailand.com/yoga_irkutsk.html">Уроки йоги</a> · запись <a href="tel:+79025133629">+7 902 513-36-29</a></li>
+  </ul>
+</div>
+
+<div class="band" style="background-image:url('bg-terrace.jpg')"><h2 class="gold">АвтоПрайс Иркутск</h2></div>
+<div class="card">
+  <h3>Каналы и сайт</h3>
+  <ul>
+    <li><a href="https://t.me/AvtoPrais038">Главный канал</a></li>
+    <li><a href="https://t.me/Avtoprais_irk38">Авто ниже рынка</a></li>
+    <li><a href="https://t.me/drom_irkutsk_38">Бесплатные объявления авто</a></li>
+    <li><a href="https://t.me/Autorynok_Russia_1">Авторынок вся Россия</a></li>
+    <li><a href="https://site1.online/avtoprais-vikup/">Сайт выкупа</a> · <a href="https://taplink.cc/avtoprais1">автосалон</a></li>
+    <li><a href="https://www.instagram.com/avtoprais.irkutsk">Instagram</a> · <a href="https://www.facebook.com/share/1GTfQAHpNu/">Facebook</a></li>
     <li>Почта: avtoprais@inbox.ru</li>
   </ul>
 </div>
 <div class="card">
-  <h3>Услуги</h3>
+  <h3>Услуги: выкуп, подбор, детейлинг, шины, кредит, лизинг, обмен, автовоз</h3>
+  <a class="btn" href="tel:+79950500600">8 995 050-06-00</a>
+  <a class="btn" href="tel:+79500702992">+7 950 070-29-92</a>
+  <p style="margin-top:10px">Автоматериалы и запчасти под заказ:</p>
   <ul>
-    <li>Выкуп автомобилей, автоподбор, детейлинг, шины и резина, автокредит, лизинг, обмен авто, перевозка автовозом: <a href="tel:+79950500600">8 995 050-06-00</a></li>
-    <li>Выкуп и обмен: <a href="tel:+79500702992">+7 950 070-29-92</a></li>
-    <li>Автозапчасти под заказ из любой точки мира и автоматериалы: <a href="https://t.me/Avtomaterial">https://t.me/Avtomaterial</a> · <a href="https://taplink.cc/avtomaterial">https://taplink.cc/avtomaterial</a></li>
+    <li><a href="https://t.me/Avtomaterial">t.me/Avtomaterial</a></li>
+    <li><a href="https://taplink.cc/avtomaterial">taplink.cc/avtomaterial</a></li>
   </ul>
 </div>
 <div class="card">
-  <h3>Электрозарядные станции Иркутск (CHAdeMO+, 120 кВт, круглосуточно)</h3>
+  <h3>Электрозарядные станции · 120 кВт, CHAdeMO+, круглосуточно</h3>
   <ul>
-    <li>ул. Полины Осипенко, 1/1 (на въезде АЗС «КрайсНефть»)</li>
+    <li>ул. Полины Осипенко, 1/1 (АЗС «КрайсНефть»)</li>
     <li>ул. Баррикад, 51/3 («Доренберг»)</li>
-    <li>Продажа и зарядка: <a href="tel:+79500702992">+7 (950) 070-29-92</a> · <a href="tel:+79950500600">8 995 050-06-00</a></li>
   </ul>
 </div>
 
-<h2>Карго, мебель, одежда</h2>
+<div class="band" style="background-image:url('bg-beach.jpg')"><h2 class="gold">Карго, мебель, одежда, обучение</h2></div>
 <div class="card">
-  <h3>Карго доставка из Китая</h3>
-  <ul><li><a href="https://site1.online/cargo/">https://site1.online/cargo/</a></li></ul>
-</div>
-<div class="card">
-  <h3>Мебель из Китая и многое другое</h3>
-  <ul><li><a href="https://t.me/furniture_VIP">https://t.me/furniture_VIP</a></li></ul>
-</div>
-<div class="card">
-  <h3>Одежда бренд под заказ дешево</h3>
-  <ul><li><a href="https://t.me/brend_lux_original_1_1_original">https://t.me/brend_lux_original_1_1_original</a></li></ul>
-</div>
-
-<h2>Обучение</h2>
-<div class="card">
-  <h3>AI-системы: бесплатное обучение</h3>
-  <ul><li><a href="https://t.me/Kuzkin_Oleg_Ai">https://t.me/Kuzkin_Oleg_Ai</a></li></ul>
-</div>
-
-<h2>Приветствие для новых участников</h2>
-<div class="card">
-  <p>Текст, который можно скопировать и отправить новым в Telegram и WhatsApp:</p>
-  <div class="welcome" id="welcome">Здравствуйте и добро пожаловать! 👋
-Мы Олег и Юлия. Наши каналы и контакты:
-
-🏝 Таиланд, недвижимость: https://t.me/Tailand_go1
-🚗 Авто ниже рынка: https://t.me/Avtoprais_irk38
-🚗 АвтоПрайс Иркутск: https://t.me/AvtoPrais038
-🤖 Чат-бот по всем услугам: https://t.me/best_services_in_one_place_bot
-🔗 Все ссылки одной страницей: https://taplink.cc/site1.online
-
-Телефон для связи: +7 950 070-29-92 (Олег), +7 983 240-86-10 (Юлия).
-Пишите любой вопрос, отвечаем!</div>
-  <button onclick="navigator.clipboard.writeText(document.getElementById('welcome').innerText).then(()=>this.innerText='Скопировано ✓')">Скопировать текст</button>
+  <ul>
+    <li><a href="https://site1.online/cargo/">Карго из Китая</a></li>
+    <li><a href="https://t.me/furniture_VIP">Мебель из Китая</a></li>
+    <li><a href="https://t.me/brend_lux_original_1_1_original">Одежда под заказ</a></li>
+    <li><a href="https://t.me/Kuzkin_Oleg_Ai">AI-системы: бесплатное обучение</a></li>
+  </ul>
 </div>
 
 <footer>Обновлено 2 декабря 2026</footer>
