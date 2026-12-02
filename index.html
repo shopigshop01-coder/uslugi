@@ -4,77 +4,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Все наши услуги и каналы · Олег и Юлия</title>
-<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="Все услуги, каналы, сайты и контакты в одном месте.">
 <style>
-  :root { --gold:#f3d27a; --gold-deep:#8a6412; --ink:#1a1408; }
+  :root { --gold:#f3d27a; --gold-deep:#8a6412; }
   * { box-sizing: border-box; }
+  html, body { margin:0; }
   body {
-    margin:0; color:var(--ink);
+    color:#f4ecd8; line-height:1.5;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:#f7f1e4 url("bg-beach.jpg") center top / cover fixed;
-    line-height:1.5;
+    background: radial-gradient(ellipse at 30% 20%, #0b1630 0%, #02030a 70%) fixed;
   }
+  #space { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
+  .page { position:relative; z-index:1; }
+
   .gold {
     color:var(--gold);
     -webkit-text-stroke:0.6px var(--gold-deep);
-    text-shadow:0 1px 0 #3d2c08, 0 0 10px rgba(243,210,122,.45);
+    text-shadow:0 1px 0 #3d2c08, 0 0 14px rgba(243,210,122,.55), 0 2px 18px rgba(0,0,0,.7);
   }
-  header {
-    text-align:center; padding:28px 16px 30px; margin:24px auto 0; max-width:920px;
-    background:rgba(24,16,4,.62); border:2px solid #d4af37; border-radius:18px;
-    box-shadow:0 8px 24px rgba(40,24,0,.3);
+  .hero {
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:24px 16px;
   }
-  header h1 { margin:0 0 8px; font-size:34px; letter-spacing:.4px; }
-  header p { margin:0; font-size:18px; }
-  .phones { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px; }
+  .hero h1 { margin:0 0 6px; font-size:clamp(26px,5vw,44px); letter-spacing:.5px; }
+  .hero p  { margin:0 0 22px; font-size:clamp(15px,2.4vw,19px); }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; max-width:760px; }
   .btn {
-    display:inline-block; background:#111; color:var(--gold);
-    border:2px solid #d4af37; border-radius:12px;
-    padding:12px 16px; font-weight:700; text-decoration:none;
-    text-shadow:none; -webkit-text-stroke:0;
+    display:inline-block; background:#0b0b0b; color:var(--gold);
+    border:2px solid #d4af37; border-radius:14px;
+    padding:13px 18px; font-weight:700; font-size:16px; text-decoration:none;
+    box-shadow:0 0 16px rgba(212,175,55,.35), 0 6px 18px rgba(0,0,0,.6);
+    transition:transform .15s, box-shadow .15s;
   }
-  .btn:hover { background:#000; }
-  .band {
-    margin:28px auto; max-width:920px; border-radius:18px; overflow:hidden;
-    min-height:150px; background-size:cover; background-position:center;
-    display:flex; align-items:flex-end; padding:18px 20px;
-    box-shadow:0 8px 24px rgba(40,24,0,.25);
-  }
-  .band h2 { margin:0; font-size:26px; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 0 26px rgba(243,210,122,.7), 0 8px 22px rgba(0,0,0,.7); }
+  .hint { margin-top:26px; font-size:14px; color:#e9dcb5; opacity:.85; animation:bob 2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform:translateY(6px); } }
+
   .wrap { max-width:920px; margin:0 auto; padding:0 16px 70px; }
+  h2.sec { margin:34px 0 10px; font-size:24px; }
   .card {
-    background:rgba(255,250,240,.9);
+    background:rgba(8,10,22,.66); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
     border:1.5px solid #d4af37; border-radius:14px;
     padding:14px 16px; margin:10px 0;
-    box-shadow:0 4px 14px rgba(60,40,0,.12);
+    box-shadow:0 4px 18px rgba(0,0,0,.5);
   }
-  .card h3 { margin:0 0 4px; font-size:17px; color:#6b5010; }
-  .card p { margin:0 0 6px; color:#5c4a28; font-size:14px; }
+  .card h3 { margin:0 0 6px; font-size:17px; color:var(--gold); }
+  .card p { margin:0 0 6px; color:#d9cfb0; font-size:14px; }
   .card ul { margin:0; padding-left:18px; }
   .card li { margin:3px 0; }
-  a { color:#8a5a00; }
-  footer { text-align:center; color:#6b5010; font-size:13px; padding:8px 0 28px; }
+  .card .btn { margin:4px 6px 4px 0; }
+  a { color:#ffd978; }
+  .card a.btn { color:var(--gold); }
+  footer { text-align:center; color:#cdbf94; font-size:13px; padding:8px 0 30px; }
 </style>
 </head>
 <body>
-<header>
+<canvas id="space"></canvas>
+
+<div class="page">
+
+<section class="hero">
   <h1 class="gold">Все наши услуги и каналы</h1>
-  <p class="gold">Нажмите кнопку или ссылку — всё открывается сразу</p>
-  <div class="phones">
+  <p class="gold">Нажмите кнопку — всё открывается сразу</p>
+  <div class="btns">
     <a class="btn" href="tel:+79500702992">Олег · +7 950 070-29-92</a>
     <a class="btn" href="tel:+79832408610">Юлия · +7 983 240-86-10</a>
     <a class="btn" href="tel:+79950500600">АвтоПрайс · 8 995 050-06-00</a>
+    <a class="btn" href="https://t.me/best_services_in_one_place_bot">Чат-бот: заявки 24/7</a>
+    <a class="btn" href="https://chat.whatsapp.com/ETJSWWP61fi5YQj6xLD4bQ?mode=gi_t">WhatsApp-чат</a>
+    <a class="btn" href="https://taplink.cc/site1.online">Все ссылки</a>
   </div>
-</header>
+  <div class="hint gold">↓ ниже все услуги и каналы</div>
+</section>
 
 <div class="wrap">
 
-<div class="band" style="background-image:url('bg-terrace.jpg')"><h2 class="gold">Главное</h2></div>
-<div class="card">
-  <h3>Чат-бот по всем услугам · заявки 24/7</h3>
-  <a class="btn" href="https://t.me/best_services_in_one_place_bot">Открыть чат-бот</a>
-</div>
+<h2 class="sec gold">Главное</h2>
 <div class="card">
   <h3>Все ссылки одной страницей</h3>
   <ul>
@@ -88,7 +93,7 @@
   <a class="btn" href="https://chat.whatsapp.com/DGchtA5TH7mKEYM826e3m4?mode=ac_c">Группа WhatsApp</a>
 </div>
 
-<div class="band" style="background-image:url('bg-beach.jpg')"><h2 class="gold">Таиланд: недвижимость, аренда, туры</h2></div>
+<h2 class="sec gold">Таиланд: недвижимость, аренда, туры</h2>
 <div class="card">
   <h3>Недвижимость · Самуи · Пхукет · Паттайя</h3>
   <ul>
@@ -121,7 +126,7 @@
   </ul>
 </div>
 
-<div class="band" style="background-image:url('bg-lake.jpg')"><h2 class="gold">Здоровье и красота · Иркутск</h2></div>
+<h2 class="sec gold">Здоровье и красота · Иркутск</h2>
 <div class="card">
   <ul>
     <li><a href="https://t.me/Zdorovie_N1_health">Канал здоровья</a></li>
@@ -130,7 +135,7 @@
   </ul>
 </div>
 
-<div class="band" style="background-image:url('bg-terrace.jpg')"><h2 class="gold">АвтоПрайс Иркутск</h2></div>
+<h2 class="sec gold">АвтоПрайс Иркутск</h2>
 <div class="card">
   <h3>Каналы и сайт</h3>
   <ul>
@@ -144,7 +149,7 @@
   </ul>
 </div>
 <div class="card">
-  <h3>Услуги: выкуп, подбор, детейлинг, шины, кредит, лизинг, обмен, автовоз</h3>
+  <h3>Выкуп, подбор, детейлинг, шины, кредит, лизинг, обмен, автовоз</h3>
   <a class="btn" href="tel:+79950500600">8 995 050-06-00</a>
   <a class="btn" href="tel:+79500702992">+7 950 070-29-92</a>
   <p style="margin-top:10px">Автоматериалы и запчасти под заказ:</p>
@@ -161,7 +166,7 @@
   </ul>
 </div>
 
-<div class="band" style="background-image:url('bg-beach.jpg')"><h2 class="gold">Карго, мебель, одежда, обучение</h2></div>
+<h2 class="sec gold">Карго, мебель, одежда, обучение</h2>
 <div class="card">
   <ul>
     <li><a href="https://site1.online/cargo/">Карго из Китая</a></li>
@@ -173,5 +178,208 @@
 
 <footer>Обновлено 2 декабря 2026</footer>
 </div>
+</div>
+
+<script type="module">
+import * as THREE from "./three.module.min.js";
+
+const canvas = document.getElementById("space");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) { renderer = null; }
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.position.set(0, 0, w / h < 0.8 ? 5.6 : 3.7);
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Солнце слева-спереди: левая часть Земли светлая, правая в тени
+  const sunDir = new THREE.Vector3(-0.85, 0.22, 0.55).normalize();
+
+  const loader = new THREE.TextureLoader();
+  const dayTex = loader.load("earth-day.jpg");
+  const nightTex = loader.load("earth-night.jpg");
+  for (const t of [dayTex, nightTex]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
+
+  const earthMat = new THREE.ShaderMaterial({
+    uniforms: {
+      dayMap: { value: dayTex }, nightMap: { value: nightTex },
+      sunDir: { value: sunDir }, time: { value: 0 }
+    },
+    vertexShader: `
+      varying vec2 vUv; varying vec3 vWN; varying vec3 vVN; varying vec3 vViewDir;
+      void main(){
+        vUv = uv;
+        vWN = normalize(mat3(modelMatrix) * normal);
+        vec4 mv = modelViewMatrix * vec4(position,1.0);
+        vVN = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform sampler2D dayMap; uniform sampler2D nightMap;
+      uniform vec3 sunDir; uniform float time;
+      varying vec2 vUv; varying vec3 vWN; varying vec3 vVN; varying vec3 vViewDir;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+      void main(){
+        // Освещение считаем в мировых координатах: Солнце неподвижно, Земля вращается
+        float d = dot(normalize(vWN), normalize(sunDir));
+        float dayK = smoothstep(-0.10, 0.22, d);
+        vec3 day = texture2D(dayMap, vUv).rgb;
+        vec3 night = texture2D(nightMap, vUv).rgb;
+        // Дневная сторона: яркий цвет + тёплый свет у терминатора
+        vec3 dayCol = day * (0.55 + 0.75 * max(d, 0.0));
+        float edge = smoothstep(0.0, 0.18, d) * (1.0 - smoothstep(0.18, 0.5, d));
+        dayCol += vec3(1.0, 0.55, 0.25) * edge * 0.18;
+        // Ночь: огни городов, мигают
+        vec2 cell = floor(vUv * vec2(900.0, 450.0));
+        float h = hash(cell);
+        float blink = 0.55 + 0.45 * sin(time * (1.2 + h * 3.5) + h * 40.0);
+        float lum = dot(night, vec3(0.299, 0.587, 0.114));
+        vec3 lights = night * (1.1 + 1.6 * blink) + vec3(1.0, 0.8, 0.45) * lum * blink * 0.9;
+        vec3 nightCol = day * 0.025 + lights;
+        vec3 col = mix(nightCol, dayCol, dayK);
+        // Атмосферная кайма
+        float fres = pow(1.0 - max(dot(normalize(vVN), normalize(vViewDir)), 0.0), 3.0);
+        vec3 atmo = mix(vec3(0.15,0.35,0.9), vec3(0.45,0.7,1.0), dayK);
+        col += atmo * fres * (0.25 + 0.9 * dayK);
+        gl_FragColor = vec4(col, 1.0);
+      }`
+  });
+
+  const earthTilt = new THREE.Group();
+  earthTilt.rotation.z = THREE.MathUtils.degToRad(23.4);
+  scene.add(earthTilt);
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
+  earthTilt.add(earth);
+
+  // Начальный поворот: под Солнцем реальная долгота по текущему UTC
+  const now = new Date();
+  const utcH = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600;
+  const subsolarLon = (12 - utcH) * 15;                       // долгота под Солнцем
+  const sunAzimuth = Math.atan2(sunDir.x, sunDir.z);          // азимут Солнца на экране
+  earth.rotation.y = sunAzimuth - THREE.MathUtils.degToRad(subsolarLon) - Math.PI / 2;
+  const SPIN = 0.045; // рад/с, полный оборот примерно за 140 с
+
+  // Атмосферное свечение
+  const glow = new THREE.Mesh(
+    new THREE.SphereGeometry(1.14, 64, 64),
+    new THREE.ShaderMaterial({
+      transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { sunDir: { value: sunDir } },
+      vertexShader: `varying vec3 vN; varying vec3 vW;
+        void main(){ vN = normalize(normalMatrix * normal); vW = normalize(mat3(modelMatrix)*normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+      fragmentShader: `uniform vec3 sunDir; varying vec3 vN; varying vec3 vW;
+        void main(){ float i = pow(0.62 - dot(vN, vec3(0,0,1.0)), 2.6);
+          float lit = 0.35 + 0.65 * smoothstep(-0.4, 0.6, dot(normalize(vW), normalize(sunDir)));
+          gl_FragColor = vec4(0.25,0.55,1.0,1.0) * i * lit * 1.6; }`
+    })
+  );
+  scene.add(glow);
+
+  // Звёзды (мерцают)
+  const N = 2200, pos = new Float32Array(N * 3), ph = new Float32Array(N), sz = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const r = 30 + Math.random() * 30, a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+    pos[i*3] = r * Math.sin(b) * Math.cos(a); pos[i*3+1] = r * Math.sin(b) * Math.sin(a); pos[i*3+2] = r * Math.cos(b);
+    ph[i] = Math.random() * 100; sz[i] = 0.6 + Math.random() * 2.0;
+  }
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  sg.setAttribute("phase", new THREE.BufferAttribute(ph, 1));
+  sg.setAttribute("size", new THREE.BufferAttribute(sz, 1));
+  const starMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { time: { value: 0 }, px: { value: renderer.getPixelRatio() } },
+    vertexShader: `attribute float phase; attribute float size; uniform float time; uniform float px; varying float vA;
+      void main(){ vA = 0.45 + 0.55 * sin(time * (0.8 + fract(phase) * 2.2) + phase);
+        gl_PointSize = size * px * (0.8 + 0.4 * vA);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `varying float vA;
+      void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d);
+        gl_FragColor = vec4(1.0, 0.97, 0.9, a * vA); }`
+  });
+  const stars = new THREE.Points(sg, starMat);
+  scene.add(stars);
+
+  // Луна: освещена тем же Солнцем (часть в тени)
+  const mc = document.createElement("canvas"); mc.width = 512; mc.height = 256;
+  const mx = mc.getContext("2d");
+  mx.fillStyle = "#b9b6ae"; mx.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 420; i++) {
+    const x = Math.random() * 512, y = Math.random() * 256, r = 2 + Math.random() * 14;
+    const g = mx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(70,68,64,.55)"); g.addColorStop(0.75, "rgba(150,148,142,.25)"); g.addColorStop(1, "rgba(220,218,210,0)");
+    mx.fillStyle = g; mx.beginPath(); mx.arc(x, y, r, 0, 7); mx.fill();
+  }
+  const moonTex = new THREE.CanvasTexture(mc); moonTex.colorSpace = THREE.SRGBColorSpace;
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(0.27, 48, 48), new THREE.MeshStandardMaterial({ map: moonTex, roughness: 1 }));
+  scene.add(moon);
+  const sunLight = new THREE.DirectionalLight(0xfff3dc, 3.2); sunLight.position.copy(sunDir).multiplyScalar(10); scene.add(sunLight);
+  scene.add(new THREE.AmbientLight(0x1a2036, 0.9));
+
+  // Спутники с мигающими огоньками
+  const SAT = 14, satGeo = new THREE.BufferGeometry();
+  const satPos = new Float32Array(SAT * 3), satPh = new Float32Array(SAT), satSz = new Float32Array(SAT);
+  const orbit = [];
+  for (let i = 0; i < SAT; i++) {
+    orbit.push({ r: 1.25 + Math.random() * 0.5, sp: 0.15 + Math.random() * 0.35, a: Math.random() * 6.28,
+                 tilt: (Math.random() - 0.5) * 2.2, rot: Math.random() * 6.28 });
+    satPh[i] = Math.random() * 10; satSz[i] = 5 + Math.random() * 4;
+  }
+  satGeo.setAttribute("position", new THREE.BufferAttribute(satPos, 3));
+  satGeo.setAttribute("phase", new THREE.BufferAttribute(satPh, 1));
+  satGeo.setAttribute("size", new THREE.BufferAttribute(satSz, 1));
+  const satMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { time: { value: 0 }, px: { value: renderer.getPixelRatio() } },
+    vertexShader: `attribute float phase; attribute float size; uniform float time; uniform float px; varying float vA;
+      void main(){ vA = step(0.0, sin(time * 3.0 + phase * 7.0)) * 0.8 + 0.2;
+        gl_PointSize = size * px; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `varying float vA;
+      void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d);
+        gl_FragColor = vec4(1.0, 0.85, 0.45, a * vA); }`
+  });
+  scene.add(new THREE.Points(satGeo, satMat));
+
+  const clock = new THREE.Clock();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame() {
+    const dt = reduce ? 0 : clock.getDelta(), t = clock.elapsedTime;
+    earth.rotation.y += SPIN * dt;
+    earthMat.uniforms.time.value = t; starMat.uniforms.time.value = t; satMat.uniforms.time.value = t;
+    stars.rotation.y += 0.002 * dt;
+    // Луна по орбите вокруг Земли
+    const ma = t * 0.12 + 1.2;
+    moon.position.set(Math.cos(ma) * 2.3, Math.sin(ma * 0.7) * 0.45 + 0.35, Math.sin(ma) * 2.3);
+    moon.rotation.y += 0.08 * dt;
+    // Спутники
+    const p = satGeo.attributes.position;
+    for (let i = 0; i < SAT; i++) {
+      const o = orbit[i]; o.a += o.sp * dt;
+      let x = Math.cos(o.a) * o.r, y = 0, z = Math.sin(o.a) * o.r;
+      const yy = y * Math.cos(o.tilt) - z * Math.sin(o.tilt), zz = y * Math.sin(o.tilt) + z * Math.cos(o.tilt);
+      const xr = x * Math.cos(o.rot) - zz * Math.sin(o.rot), zr = x * Math.sin(o.rot) + zz * Math.cos(o.rot);
+      p.setXYZ(i, xr, yy, zr);
+    }
+    p.needsUpdate = true;
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+</script>
 </body>
 </html>
